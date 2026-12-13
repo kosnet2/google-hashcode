@@ -85,8 +85,10 @@ Scores from the official Hash Code judge for the submitted outputs
 | **Total** | **26,372,973** |
 
 The round's input files belong to Google and are not included in this
-repository. To reproduce the table, put them in this folder and run the
-commands below; `scorer.py --all` prints the same per-dataset breakdown.
+repository; they are in Google's
+[coding-competitions-archive](https://github.com/google/coding-competitions-archive/tree/main/hashcode/hashcode_2020_qualification_round).
+To reproduce the table, put them in this folder and run the commands below;
+`scorer.py --all` prints the per-dataset breakdown.
 
 ## Usage
 
