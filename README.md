@@ -1,6 +1,6 @@
 # Google Hash Code – qualification round solutions
 
-[![CI](https://github.com/kosnet2/hashcode-2020-solution/actions/workflows/ci.yml/badge.svg)](https://github.com/kosnet2/hashcode-2020-solution/actions/workflows/ci.yml)
+[![CI](https://github.com/kosnet2/google-hashcode/actions/workflows/ci.yml/badge.svg)](https://github.com/kosnet2/google-hashcode/actions/workflows/ci.yml)
 ![Python](https://img.shields.io/badge/python-3.10%2B-blue)
 ![License: MIT](https://img.shields.io/badge/license-MIT-green)
 
