@@ -1,0 +1,7 @@
+6
+H 4 sun sea sand beach
+V 2 dog park
+V 3 cat sofa sun
+H 4 sea beach boat sky
+V 2 dog beach
+H 3 snow ski sky
