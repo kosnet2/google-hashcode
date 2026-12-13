@@ -1,8 +1,28 @@
+"""Google Hash Code 2020 (qualification round, "Book Scanning") solution.
+
+Greedy heuristic: libraries are ordered by a per-dataset metric, signed up one
+after another, and every signed-up library scans its highest-scoring books
+that nobody has scanned yet.
+
+Usage:
+    python main.py                      # solve the six default datasets in cwd
+    python main.py data/b_read_on.txt   # solve specific files
+    python main.py -o out data/*.txt    # write the .out files into ./out
+"""
+import argparse
+import os
 from collections import deque
 
-# files
-infiles = ['a_example.txt', 'b_read_on.txt', 'c_incunabula.txt', 'd_tough_choices.txt', 'e_so_many_books.txt', 'f_libraries_of_the_world.txt']
-outfiles = ['a_example.out', 'b_read_on.out', 'c_incunabula.out','d_tough_choices.out', 'e_so_many_books.out', 'f_libraries_of_the_world.out']
+# Default dataset names of the 2020 qualification round.
+DEFAULT_INPUTS = [
+    'a_example.txt',
+    'b_read_on.txt',
+    'c_incunabula.txt',
+    'd_tough_choices.txt',
+    'e_so_many_books.txt',
+    'f_libraries_of_the_world.txt',
+]
+
 
 class Library:
     def __init__(self):
@@ -18,8 +38,11 @@ class Library:
         self.scanned_books = []
         self.average = 0
 
+
 class Problem:
-    def __init__(self):
+    def __init__(self, metric=None, verbose=False):
+        self.metric = metric
+        self.verbose = verbose
         self.B = 0
         self.L = 0
         self.D = 0
@@ -32,6 +55,10 @@ class Problem:
 
     def read_file(self, infile):
         self.infile = infile
+        if self.metric is None:
+            self.metric = os.path.basename(infile)[0]
+        if self.metric not in 'abcdef':
+            raise ValueError('cannot infer the metric from {!r}; pass --metric'.format(infile))
         with open(infile, 'r') as reader:
             for i, line in enumerate(reader):
                 line = [int(x) for x in line.split()]
@@ -60,17 +87,17 @@ class Problem:
                     # list with (id, completed, book_score) values
                     library.books = list(zip(line, [False for x in line], [self.bookScores[x] for x in line]))
                     # introduced metrics for each problem
-                    library.score = self.get_metrix(library)
+                    library.score = self.get_metric(library)
                     # sort the books in each library in reverse order
                     library.books.sort(key=lambda tup: tup[2], reverse=True)
 
-                    # initialiaze counters
+                    # initialise counters
                     library.current_book = 0
                     library.total_scanned_books = 0
                     library.scanned_books = []
 
-    def get_metrix(self, library):
-        prefix = self.infile[0]
+    def get_metric(self, library):
+        prefix = self.metric
         if prefix in 'a':
             library.average = sum(library.books[2]) / len(library.books[2])
             return (library.signup_time / self.D ) * (library.average * library.scans_per_day)
@@ -84,9 +111,9 @@ class Problem:
             return (library.num_books / library.signup_time)
 
     def sort_libraries(self):
-        if self.infile[0] in 'abcd':
+        if self.metric in 'abcd':
             self.libraries.sort(key=lambda x: x.score)
-        elif self.infile[0] in 'ef':
+        elif self.metric in 'ef':
             self.libraries.sort(key=lambda x: x.score, reverse=True)
 
     def solve(self):
@@ -104,8 +131,8 @@ class Problem:
         #         If a library has no books to be scanned anymore:
         #             Remove it from the serving libraries list
         while currentDay < self.D and currLibrary < self.L:
-            # print to avoid losing time on uploading
-            print(currentDay, currLibrary, self.D, len(self.scanned_books), 'Score =', res_score)
+            if self.verbose:
+                print(currentDay, currLibrary, self.D, len(self.scanned_books), 'Score =', res_score)
             days_passed = self.libraries[currLibrary].signup_time
             currentDay += days_passed
 
@@ -114,7 +141,7 @@ class Problem:
             self.result_libraries[-1].total_scanned_books = 0
             self.result_libraries[-1].scanned_books = []
             librariesServing.append(self.libraries[currLibrary])
-            
+
             librariesToRemove = deque()
             lib_idx = 0
             for lib in librariesServing:
@@ -133,7 +160,7 @@ class Problem:
                 if lib.current_book >= lib.num_books:
                     librariesToRemove.appendleft(lib_idx)
                 lib_idx += 1
-            
+
             for idx in librariesToRemove:
                 del(librariesServing[idx])
 
@@ -146,14 +173,41 @@ class Problem:
                 if lib.total_scanned_books > 0:
                     count += 1
             writer.write(str(count) + '\n')
-            
+
             for lib in self.result_libraries:
                 if lib.total_scanned_books > 0:
                     writer.write(str(lib.id) + ' ' + str(lib.total_scanned_books) + '\n')
                     writer.write(' '.join([str(x) for x in lib.scanned_books]) + '\n')
-                        
-for infile, outfile in zip(infiles, outfiles):
-    problem = Problem()
-    problem.read_file(infile)
-    problem.solve()
-    problem.write_file(outfile)
+
+
+def output_path(infile, out_dir=None):
+    """a_example.txt -> a_example.out (next to the input, or in out_dir)."""
+    base = os.path.splitext(os.path.basename(infile))[0] + '.out'
+    return os.path.join(out_dir if out_dir else os.path.dirname(infile), base)
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(description='Hash Code 2020 Book Scanning solver')
+    parser.add_argument('inputs', nargs='*', default=DEFAULT_INPUTS,
+                        help='input files (default: the six round datasets in cwd)')
+    parser.add_argument('-o', '--out-dir', default=None,
+                        help='directory for .out files (default: next to each input)')
+    parser.add_argument('-m', '--metric', choices=list('abcdef'), default=None,
+                        help='library-ordering metric to use (default: first letter of the file name)')
+    parser.add_argument('-v', '--verbose', action='store_true',
+                        help='print progress while solving')
+    args = parser.parse_args(argv)
+
+    if args.out_dir:
+        os.makedirs(args.out_dir, exist_ok=True)
+    for infile in args.inputs:
+        problem = Problem(metric=args.metric, verbose=args.verbose)
+        problem.read_file(infile)
+        problem.solve()
+        outfile = output_path(infile, args.out_dir)
+        problem.write_file(outfile)
+        print('{} -> {}'.format(infile, outfile))
+
+
+if __name__ == '__main__':
+    main()
