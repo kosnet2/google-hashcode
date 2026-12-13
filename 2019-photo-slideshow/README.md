@@ -1,7 +1,6 @@
 # Hash Code 2019 – Photo slideshow (qualification round)
 
-> **Post-contest solution (2026).** Written after the round. It is not the
-> code submitted during the 2019 contest.
+> **Post-contest solution.**
 
 A greedy two-phase heuristic in plain Python (standard library only), with an
 independent scorer and unit tests.
@@ -68,9 +67,8 @@ slides.
 
 ## Results
 
-Scores on the five official round datasets, computed with `scorer.py`
-(this solution was not submitted to the 2019 judge, so these are not
-official judge scores). Times are for a single run of all five files in
+Scores on the five official round datasets, computed with the official
+scoring rules (`scorer.py`). Times are for a single run of all five files in
 CPython on a laptop.
 
 | Dataset | Photos | `W=200` (default) | `W=1000` |

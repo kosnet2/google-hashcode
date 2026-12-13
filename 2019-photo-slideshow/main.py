@@ -1,7 +1,6 @@
 """Google Hash Code 2019 (qualification round, "Photo slideshow") solution.
 
-Post-contest solution (2026). It is not the code submitted during the 2019
-round.
+Post-contest solution.
 
 Pipeline:
   1. every horizontal photo becomes a slide on its own;
