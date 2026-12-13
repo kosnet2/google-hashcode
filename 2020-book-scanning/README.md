@@ -1,8 +1,8 @@
-# Hash Code 2020 – Book Scanning
+# Hash Code 2020 – Book Scanning (qualification round)
 
-[![CI](https://github.com/kosnet2/hashcode-2020-solution/actions/workflows/ci.yml/badge.svg)](https://github.com/kosnet2/hashcode-2020-solution/actions/workflows/ci.yml)
-![Python](https://img.shields.io/badge/python-3.10%2B-blue)
-![License: MIT](https://img.shields.io/badge/license-MIT-green)
+> **Original contest submission** (2020, team CodeFrequency). The algorithm is
+> as submitted during the round; only a command-line entry point, a scorer and
+> tests were added later.
 
 Team **CodeFrequency**'s solution to the online qualification round of
 [Google Hash Code](https://en.wikipedia.org/wiki/Hash_Code_(programming_competition)) 2020.
@@ -85,12 +85,14 @@ Scores from the official Hash Code judge for the submitted outputs
 | **Total** | **26,372,973** |
 
 The round's input files belong to Google and are not included in this
-repository. To reproduce the table, put them in the repo root and run the
+repository. To reproduce the table, put them in this folder and run the
 commands below; `scorer.py --all` prints the same per-dataset breakdown.
 
 ## Usage
 
 Requires Python 3.10+ and nothing else.
+
+Run from this folder (`2020-book-scanning/`):
 
 ```bash
 # solve the six round datasets in the current directory
@@ -129,17 +131,16 @@ Actions runs them on Python 3.10, 3.12 and 3.13.
 ## Project structure
 
 ```
-.
+2020-book-scanning/
 ├── main.py                 # solver: parsing, library ranking, greedy simulation, CLI
 ├── scorer.py               # independent validator and scorer for submissions
 ├── tests/
 │   ├── data/a_tiny.txt     # small hand-made instance
 │   └── test_solution.py    # unit tests for scorer and solver
-├── score.png               # judge's score breakdown for the submitted outputs
-└── .github/workflows/ci.yml
+└── score.png               # judge's score breakdown for the submitted outputs
 ```
 
 ## License
 
-[MIT](LICENSE). The Hash Code problem and its datasets are Google's and are
+[MIT](../LICENSE). The Hash Code problem and its datasets are Google's and are
 not covered by this license.

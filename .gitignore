@@ -6,10 +6,11 @@ venv/
 .pytest_cache/
 
 # Round datasets and generated submissions (not redistributed here)
-/*.txt
-/*.out
-/data/
-/out/
+/*/*.txt
+/*/*.in
+/*/*.out
+/*/data/
+/*/out/
 
 # Editors / OS
 .vscode/

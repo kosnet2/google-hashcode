@@ -15,9 +15,11 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: ${{ matrix.python-version }}
-      - name: Unit tests
+      - name: 2020 Book Scanning - unit tests
+        working-directory: 2020-book-scanning
         run: python -m unittest discover -s tests -v
-      - name: Solve and score the sample instance
+      - name: 2020 Book Scanning - solve and score the sample instance
+        working-directory: 2020-book-scanning
         run: |
           python main.py -o out tests/data/a_tiny.txt
           python scorer.py tests/data/a_tiny.txt out/a_tiny.out
