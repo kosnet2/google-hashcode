@@ -68,13 +68,29 @@ slides.
 
 ## Results
 
-No official scores: this solution was not submitted to the 2019 judge, and
-the round's datasets are not included in this repository. To score it
-yourself, get the five input files from Google's archive (see below), put
-them in this folder and run:
+Scores on the five official round datasets, computed with `scorer.py`
+(this solution was not submitted to the 2019 judge, so these are not
+official judge scores). Times are for a single run of all five files in
+CPython on a laptop.
+
+| Dataset | Photos | `W=200` (default) | `W=1000` |
+|---|---:|---:|---:|
+| a_example | 4 | 2 | 2 |
+| b_lovely_landscapes | 80,000 | 201,978 | 201,978 |
+| c_memorable_moments | 1,000 | 1,479 | 1,479 |
+| d_pet_pictures | 90,000 | 396,500 | 430,337 |
+| e_shiny_selfies | 80,000 | 326,471 | 368,147 |
+| **Total** | | **926,430** | **1,001,943** |
+| Run time | | ~50 s | ~2 min |
+
+A wider window only changes the result on `d` and `e` (+8.5% and +12.8%);
+on `a`, `b` and `c` the greedy already finds the same chain at `W=200`.
+
+To reproduce, put the five input files from Google's archive (see below)
+in this folder and run:
 
 ```bash
-python main.py -v           # writes a_example.out ... e_shiny_selfies.out
+python main.py -v -w 1000   # writes a_example.out ... e_shiny_selfies.out
 python scorer.py --all .    # per-dataset and total score
 ```
 
